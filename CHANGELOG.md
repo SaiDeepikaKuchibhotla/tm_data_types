@@ -20,6 +20,27 @@ Things to be included in the next release go here.
 
 ### Fixed
 
+- Fixed waveform labels set on the scope (stored in the WFM file's `WaveformStaticFileInfo.waveform_label` field) not being read into `waveform.meta_info.waveform_label`, and not being written back to that field when saving a WFM file ([#85](https://github.com/tektronix/tm_data_types/issues/85)).
+
+---
+
+## v0.6.0 (2026-11-16)
+
+### Merged Pull Requests
+
+- Document Python support and dependency updates in changelog ([#240](https://github.com/tektronix/tm_data_types/pull/240))
+- Update NumPy 2.x dependency compatibility matrix ([#232](https://github.com/tektronix/tm_data_types/pull/232))
+- gh-actions(deps): bump the gh-actions-dependencies group with 12 updates ([#225](https://github.com/tektronix/tm_data_types/pull/225))
+- fix: stop fixed-width string decoding at first NUL ([#220](https://github.com/tektronix/tm_data_types/pull/220))
+- pre-commit-deps(deps): bump the pre-commit-dependencies group with 2 updates ([#218](https://github.com/tektronix/tm_data_types/pull/218))
+
+### Changed
+
+- Dropped support for Python 3.10 and added support for Python 3.14 and 3.15; the project now supports Python 3.11-3.15 ([#232](https://github.com/tektronix/tm_data_types/pull/232)).
+- Simplified the `numpy`, `numba`, and `scipy` dependency constraints by removing the per-Python-version conditional pins now that a single `numpy~=2.0` constraint (and compatible `numba~=0.68.0` / `scipy~=1.13`) can be used across all supported Python versions ([#232](https://github.com/tektronix/tm_data_types/pull/232)).
+
+### Fixed
+
 - Fixed `UnicodeDecodeError` when converting WFM waveforms with non-UTF-8 padding bytes after null-terminated axis units to CSV ([#211](https://github.com/tektronix/tm_data_types/issues/211)).
 
 ---
